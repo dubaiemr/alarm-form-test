@@ -733,7 +733,7 @@ details.head .in{padding:0 14px 14px;display:grid;gap:12px}
       <div class="f"><label class="req" for="ctDate"><span class="ic ic-date"></span>التاريخ</label><input type="date" id="ctDate" data-ct="date"></div>
       <div class="f"><label for="ctDay"><span class="ic ic-day"></span>اليوم <span class="auto">تلقائي</span></label><input id="ctDay" readonly tabindex="-1"></div>
     </div>
-    <div class="f"><label class="req" for="ctEvent">رقم الحدث</label><input id="ctEvent" data-ct="eventNo" inputmode="numeric" placeholder="رقم الحدث من غرفة العمليات"></div>
+    <div class="f"><label for="ctEvent">رقم الحدث <span class="auto">اختياري</span></label><input id="ctEvent" data-ct="eventNo" inputmode="numeric" placeholder="رقم الحدث من غرفة العمليات (إن وُجد)"></div>
   </div>
 </section>
 <section class="card" id="c2">
@@ -2317,7 +2317,7 @@ $('#shareBtn').addEventListener('click',async()=>{
            :MODE==='evfin'?`استمارة التقرير النهائي – ${EF.name||''} – ${EF.date||''}`
            :MODE==='sug'?`استمارة تقييم الاقتراحات المطبقة – اقتراح رقم ${SP.no||''} – ${SP.title||''}`
            :MODE==='hall'?`استمارة تأمين القاعات – ${HL_SEC} – قاعة ${HL.hallNo||''} – المستوى ${HL.level||''} – ${HL.date||''}`
-           :MODE==='court'?`استمارة حدث – ${CT_SEC} – رقم الحدث ${CT.eventNo||''} – ${CT.date||''}`
+           :MODE==='court'?`استمارة حدث – ${CT_SEC}${CT.eventNo?' – رقم الحدث '+CT.eventNo:''} – ${CT.date||''}`
            :MODE==='handover'?`محضر ${H.op||'استلام وتسليم'} – ${H.company||''} – تصريح رقم ${H.permitNo||''} – ${H.date||''}`
            :MODE==='escort'?`استمارة مهام المرافقات الأمنية${Q.missionNo?' – مهمة رقم '+Q.missionNo:''} – ${Q.from||''} إلى ${Q.to||''} – ${Q.date||''} – النتيجة ${Q.total??''}/100`
            :MODE==='tour'?`تقرير النزول الميداني والحالة الأمنية – ${T.day||''} ${T.date||''} – الفئة ${T.cat||''} – الحالة: ${T.status||''}`
@@ -3004,7 +3004,7 @@ $('#ctParties').addEventListener('input',e=>{const f=e.target.closest('[data-pf]
 $('#ctAddParty').addEventListener('click',()=>{(CT.parties||(CT.parties=[])).push(P1());renderParties();csave();const l=$('#ctParties .crew-row:last-child input');l&&l.focus()});
 const cParties=()=>(CT.parties||[]).map((p,i)=>Object.assign({role:PNAME(i)},p)).filter(p=>['name','nat','phone','eid','gender'].some(k=>String(p[k]||'').trim()));
 function cderive(){CT.day=dayOf(CT.date);$('#ctDay').value=CT.day;if(MODE==='court'){$('#heroSub').textContent=CT_SEC;cprogress()}}
-function creq(){return [['date','التاريخ'],['eventNo','رقم الحدث'],['branch','الشعبة / الفئة'],['rNo','الرقم الوظيفي للمُبلِّغ'],['rRank','رتبة المُبلِّغ'],['rName','اسم المُبلِّغ'],['place','مكان الحدث'],['tStart','وقت الحدث'],['p1','اسم الطرف الأول'],['content','مضمون الحدث']]}
+function creq(){return [['date','التاريخ'],['branch','الشعبة / الفئة'],['rNo','الرقم الوظيفي للمُبلِّغ'],['rRank','رتبة المُبلِّغ'],['rName','اسم المُبلِّغ'],['place','مكان الحدث'],['tStart','وقت الحدث'],['p1','اسم الطرف الأول'],['content','مضمون الحدث']]}
 function cfilled(k){if(k==='p1')return !!String(((CT.parties||[])[0]||{}).name||'').trim();return !!String(CT[k]||'').trim()}
 function cprogress(){const r=creq();setMeter(Math.round(r.filter(x=>cfilled(x[0])).length/r.length*100))}
 function cvalidate(){fcollect('ct');cderive();const miss=[];
