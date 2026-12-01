@@ -217,8 +217,9 @@ details.head .in{padding:0 14px 14px;display:grid;gap:12px}
 .tn-pr,.tn-row{display:grid;grid-template-columns:24px 1fr 1fr;gap:8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
 .tn-pr .tn-nm,.tn-row .tn-nm{grid-column:2/4}.tn-pr .tn-role{grid-column:2/3;margin:0}.tn-pr .tn-x{grid-column:3/4;justify-self:end}
 .tn-pr.main{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
-.tn-row .tn-st{grid-column:2/3}.tn-row .tn-tw{grid-column:3/4;display:grid;gap:2px}.tn-row .tn-tw small{font-size:11px;color:var(--muted)}.tn-row .tn-tw[hidden]{display:none}
-.tn-row .tn-nt{grid-column:2/4}.tn-row .tn-x{grid-column:1/2;grid-row:1;align-self:start;display:none}.tn-row:hover .tn-x,.tn-row:focus-within .tn-x{display:block}
+.tn-row>.it-n{grid-column:1;grid-row:1}.tn-row>.tn-no{grid-column:2;grid-row:1}.tn-row>select:not(.tn-st){grid-column:3;grid-row:1}.tn-row>.tn-nm{grid-column:2/4;grid-row:2}
+.tn-row .tn-st{grid-column:2/3;grid-row:3}.tn-row .tn-tw{grid-column:3/4;grid-row:3;display:grid;gap:2px}.tn-row .tn-tw small{font-size:11px;color:var(--muted)}.tn-row .tn-tw[hidden]{display:none}
+.tn-row .tn-nt{grid-column:2/4;grid-row:4}.tn-row .tn-x{grid-column:1;grid-row:2;align-self:center;justify-self:center;padding:4px 6px}
 .tn-row.st-A{border-color:#e3b2ab;background:color-mix(in srgb,var(--card) 92%,#c0392b)}.tn-row.st-L{border-color:#e9cf93}.tn-row.st-E{border-color:#a9c4e6}
 .tn-rows{display:grid;gap:8px;margin:8px 0}
 .tn-cnt{display:flex;flex-wrap:wrap;gap:6px}.tn-c{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--field);color:var(--muted)}.tn-c b{color:var(--ink)}
@@ -3595,7 +3596,7 @@ const TN_TYPES={single:'حصة مفردة',program:'برنامج',presence:'تو
 const TN_ST=[['P','حاضر'],['A','غائب'],['L','متأخر'],['E','مستأذن']],TN_TL={L:'وقت الحضور',E:'وقت الاستئذان'};
 const TN_TS=[['T','درّب'],['N','حاضر ولم يدرّب'],['A','غائب'],['E','معتذر']],TN_PS=[['H','حاضر'],['A','غائب'],['E','معتذر']];
 const tnP=()=>({no:'',rank:'',name:''}),tnRow=()=>({no:'',rank:'',name:'',st:'P',t:'',n:''});
-const tnSess=d=>({material:'',place:'',date:d||todayISO(),start:'',end:'',notes:'',tst:{},rows:[tnRow()]});
+const tnSess=d=>({material:'',trainer:'',place:'',date:d||todayISO(),start:'',end:'',notes:'',tst:{},rows:[tnRow()]});
 const blankTN=()=>({type:'single',trainers:[Object.assign(tnP(),{role:'M'})],pname:'',pstart:'',pend:'',sessions:[tnSess()],pres:{date:todayISO(),start:'',end:'',note:'',tst:{}},notes:''});
 let TN=blankTN();const tnS=sigPad($('#tnSig'),$('#tnSigPh'));let tnT;
 const tnMins=(a,b)=>{const m=t=>/^\d\d:\d\d$/.test(t||'')?+t.slice(0,2)*60+ +t.slice(3):null;const x=m(a),y=m(b);return x==null||y==null||y<=x?null:y-x};
@@ -3625,7 +3626,7 @@ function tstHTML(map,L,def){const ta=tnTA();if(!ta.length)return '<p class="hint
   return ta.map(t=>{const x=map[t.no]||{},st=x.st||def;return `<div class="tn-ts${st!==def?' hn':''}" data-no="${esc(t.no)}"><div class="tn-tsn"><b>${esc([t.rank,t.name].filter(Boolean).join(' ')||t.no)}</b><small>${t.role==='M'?'رئيسي':'مساعد'} · ${esc(t.no)}</small></div>
    <select data-ts>${L.map(([v,l])=>`<option value="${v}"${v===st?' selected':''}>${l}</option>`).join('')}</select>
    <input data-tsn value="${esc(x.n||'')}" placeholder="السبب / ملاحظة"${st!==def?'':' hidden'}></div>`}).join('')}
-function renderTnTST(){$$('#trainView [data-tst]').forEach(box=>{const k=box.dataset.tst;if(k==='pres')box.innerHTML=tstHTML(TN.pres.tst,TN_PS,'H');else{const s=TN.sessions[+k];if(s)box.innerHTML=tstHTML(s.tst,TN_TS,'T')}})}
+function renderTnTST(){$$('#tnSessions [data-ts2="trainer"]').forEach(sel=>{const c=sel.closest('.tn-sess');if(c){const x=TN.sessions[+c.dataset.i];if(x)sel.innerHTML=tnTrOpts(x)}});$$('#trainView [data-tst]').forEach(box=>{const k=box.dataset.tst;if(k==='pres')box.innerHTML=tstHTML(TN.pres.tst,TN_PS,'H');else{const s=TN.sessions[+k];if(s)box.innerHTML=tstHTML(s.tst,TN_TS,'T')}})}
 $('#trainView').addEventListener('change',e=>{const f=e.target.closest('[data-ts]');if(!f)return;const box=f.closest('[data-tst]'),row=f.closest('[data-no]'),k=box.dataset.tst,map=k==='pres'?TN.pres.tst:TN.sessions[+k].tst,def=k==='pres'?'H':'T';
   const x=map[row.dataset.no]=map[row.dataset.no]||{st:def,n:''};x.st=f.value;const h=f.value!==def;row.classList.toggle('hn',h);const n=row.querySelector('[data-tsn]');n.hidden=!h;if(h)n.focus();tnsave()});
 $('#trainView').addEventListener('input',e=>{const f=e.target.closest('[data-tsn]');if(!f)return;const box=f.closest('[data-tst]'),row=f.closest('[data-no]'),k=box.dataset.tst,map=k==='pres'?TN.pres.tst:TN.sessions[+k].tst;
@@ -3637,10 +3638,13 @@ function tnRowHTML(r,j){const h=r.st==='L'||r.st==='E';return `<div class="tn-ro
   <select data-tr2="st" class="tn-st">${TN_ST.map(([v,l])=>`<option value="${v}"${v===r.st?' selected':''}>${l}</option>`).join('')}</select>
   <label class="tn-tw"${h?'':' hidden'}><small>${TN_TL[r.st]||''}</small><input type="time" data-tr2="t" value="${esc(r.t||'')}"></label>
   <input data-tr2="n" value="${esc(r.n||'')}" placeholder="ملاحظة (اختياري)" class="tn-nt"><button type="button" class="ghost tn-x" data-rdel title="حذف">✕</button></div>`}
+function tnTrOpts(s){const ta=tnTA();if(!s.trainer||!ta.some(t=>t.no===s.trainer)){const m=ta.find(t=>t.role==='M');s.trainer=m?m.no:''}
+  return ta.length?ta.map(t=>`<option value="${esc(t.no)}"${t.no===s.trainer?' selected':''}>${esc([t.rank,t.name].filter(Boolean).join(' ')||t.no)}${t.role==='M'?' (رئيسي)':''}</option>`).join(''):'<option value="">أدخل المدربين أولاً</option>'}
 function tnSessHTML(s,i){const del=TN.type==='program'&&tnVis().length>1;const places=(ls.get(TNPLACES)||[]).map(p=>`<option>${esc(p)}</option>`).join('');
   return `<section class="card tn-sess" data-i="${i}"><div class="card-h"><span class="n" style="font-weight:800;font-size:18px">${i+1}</span><div><h2>الحصة ${i+1}</h2><p>المادة والمكان والوقت والمتدربون</p></div>${del?'<button type="button" class="ghost" data-sdel style="margin-inline-start:auto">🗑 حذف الحصة</button>':''}</div>
   <div class="card-b">
-   <div class="grid2"><div class="f"><label class="req">المادة</label><input data-ts2="material" value="${esc(s.material)}"></div><div class="f"><label class="req">المكان</label><input data-ts2="place" value="${esc(s.place)}" list="tnPlaceL${i}"><datalist id="tnPlaceL${i}">${places}</datalist></div></div>
+   <div class="grid2"><div class="f"><label class="req">المادة</label><input data-ts2="material" value="${esc(s.material)}"></div><div class="f"><label>مدرب المادة</label><select data-ts2="trainer">${tnTrOpts(s)}</select></div></div>
+   <div class="grid2"><div class="f"><label class="req">المكان</label><input data-ts2="place" value="${esc(s.place)}" list="tnPlaceL${i}"><datalist id="tnPlaceL${i}">${places}</datalist></div></div>
    <div class="grid2"><div class="f"><label class="req"><span class="ic ic-date"></span>التاريخ</label><input type="date" data-ts2="date" value="${esc(s.date)}"></div><div class="f"><label><span class="ic ic-day"></span>اليوم <span class="auto">تلقائي</span></label><input data-day readonly tabindex="-1" value="${esc(dayOf(s.date))}"></div></div>
    <div class="grid2"><div class="f"><label class="req"><span class="ic ic-clock"></span>وقت البداية</label><input type="time" data-ts2="start" value="${esc(s.start)}"></div><div class="f"><label class="req"><span class="ic ic-clock"></span>وقت النهاية</label><input type="time" data-ts2="end" value="${esc(s.end)}"></div></div>
    <div class="es-total"><span>مدة الحصة (ساعة:دقيقة)</span><b data-dur>${tnHM(tnMins(s.start,s.end))}</b></div>
@@ -3672,7 +3676,7 @@ $('#tnSessions').addEventListener('click',e=>{const b=e.target.closest('[data-ra
     TN.sessions[i-1].rows.forEach(r=>{const k=(r.no||'').trim();if(k&&!have.has(k)){have.add(k);s.rows.push({no:r.no,rank:r.rank,name:r.name,st:'P',t:'',n:''})}});if(!s.rows.length)s.rows.push(tnRow());c.querySelector('[data-rows]').innerHTML=s.rows.map(tnRowHTML).join('');toast('✓ تم نسخ المتدربين')}
   else if(b.matches('[data-sdel]')){if(!confirm('حذف هذه الحصة وجميع بياناتها؟'))return;TN.sessions.splice(i,1);renderTnSessions()}
   c&&c.querySelector('[data-cnt]')&&(c.querySelector('[data-cnt]').innerHTML=tnCntHTML(s));tnsave()});
-$('#tnAddS').addEventListener('click',()=>{const L=TN.sessions[TN.sessions.length-1],n=tnSess(L.date);n.place=L.place;TN.sessions.push(n);renderTnSessions();tnsave();const cs=$$('.tn-sess');cs[cs.length-1].scrollIntoView({behavior:'smooth'})});
+$('#tnAddS').addEventListener('click',()=>{const L=TN.sessions[TN.sessions.length-1],n=tnSess(L.date);n.place=L.place;n.trainer=L.trainer;TN.sessions.push(n);renderTnSessions();tnsave();const cs=$$('.tn-sess');cs[cs.length-1].scrollIntoView({behavior:'smooth'})});
 $('#tnType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TN.type=b.dataset.v;$('#tnType').classList.remove('invalid');renderTnSessions();tnderive();tnsave()});
 /* ---- top fields & presence ---- */
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.tn){TN[t.dataset.tn]=t.value;t.classList.remove('invalid');tnsaveSoon()}else if(t.dataset&&t.dataset.tnp){TN.pres[t.dataset.tnp]=t.value;t.classList.remove('invalid');tnPresDur();tnsaveSoon()}});
@@ -3706,7 +3710,7 @@ function tnpayload(){const q=TN.type==='presence';const o={v:1,kind:'training',s
   if(TN.type==='program'){o.pname=TN.pname.trim();o.pstart=TN.pstart;o.pend=TN.pend}
   if((TN.notes||'').trim())o.notes=TN.notes.trim();
   if(q){const p=TN.pres;o.pres={date:p.date,day:dayOf(p.date),start:p.start,end:p.end,mins:tnMins(p.start,p.end),note:(p.note||'').trim(),tst:tnTst(p.tst,'H')};o.date=p.date;o.totalMins=0}
-  else{o.sessions=tnVis().map(s=>({material:s.material.trim(),place:s.place.trim(),date:s.date,day:dayOf(s.date),start:s.start,end:s.end,mins:tnMins(s.start,s.end),notes:(s.notes||'').trim(),tst:tnTst(s.tst,'T'),rows:s.rows.filter(r=>(r.no||'').trim()||(r.name||'').trim()).map(tnClean)}));
+  else{o.sessions=tnVis().map(s=>({material:s.material.trim(),trainer:(()=>{const t=tnTA().find(x=>x.no===s.trainer);return t?{no:t.no.trim(),rank:t.rank,name:t.name.trim()}:null})(),place:s.place.trim(),date:s.date,day:dayOf(s.date),start:s.start,end:s.end,mins:tnMins(s.start,s.end),notes:(s.notes||'').trim(),tst:tnTst(s.tst,'T'),rows:s.rows.filter(r=>(r.no||'').trim()||(r.name||'').trim()).map(tnClean)}));
     o.date=o.sessions.map(s=>s.date).sort()[0]||'';o.totalMins=o.sessions.reduce((a,s)=>a+(s.mins||0),0)}
   return o}
 /* ---- PDF ---- */
@@ -3723,7 +3727,7 @@ async function renderTraining(){const P=tnpayload(),q=P.type==='presence',main=P
   const tsL=(list,L)=>list.map((t,i)=>[i+1,t.no,[t.rank,t.name].filter(Boolean).join(' '),(L.find(z=>z[0]===t.st)||[,''])[1],t.n||'']);
   if(q){D.sec('حالة المدربين في يوم التواجد');D.table([['م',.07],['الرقم',.15],['المدرب',.4],['الحالة',.16],['ملاحظة',.22]],tsL(P.pres.tst,TN_PS));if(P.pres.note){D.sec('سبب عدم التدريب / ملاحظة');D.para(P.pres.note,22)}}
   else P.sessions.forEach((s,i)=>{D.sec(`الحصة ${i+1}: ${s.material}`);
-    D.kv([['المكان',s.place],['التاريخ',`${s.day} ${s.date}`],['الوقت',`${s.start} – ${s.end}`],['مدة الحصة',tnHM(s.mins)+' ساعة'],...(s.notes?[['ملاحظات الحصة',s.notes,true]]:[])]);
+    D.kv([...(s.trainer?[['مدرب المادة',[s.trainer.rank,s.trainer.name].filter(Boolean).join(' ')+'  ·  '+s.trainer.no]]:[]),['المكان',s.place],['التاريخ',`${s.day} ${s.date}`],['الوقت',`${s.start} – ${s.end}`],['مدة الحصة',tnHM(s.mins)+' ساعة'],...(s.notes?[['ملاحظات الحصة',s.notes,true]]:[])]);
     D.table([['م',.07],['الرقم',.15],['المدرب',.4],['الحالة',.16],['ملاحظة',.22]],tsL(s.tst,TN_TS));
     const c={P:0,A:0,L:0,E:0};s.rows.forEach(r=>c[r.st]++);
     D.tiles([['المتدربون',String(s.rows.length)],['حاضر',String(c.P)],['متأخر',String(c.L)],['مستأذن',String(c.E)],['غائب',String(c.A)]]);
