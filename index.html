@@ -3328,8 +3328,8 @@ function sppayload(){const o={v:1,kind:'suggestion',sent:stamp(),dept:'إدار�
 /* PDF */
 async function renderSug(){
   const sub=['إدارة أمن الهيئات والمنشآت الحيوية',SP.no?'اقتراح رقم '+SP.no:''].filter(Boolean).join('  ·  ');
-  const grid=(D,rows,rh=70)=>{const {x,W,PAD,IW,LN,MU}=D;rows.forEach(r=>{const tw=r.reduce((a,c)=>a+(c[2]||1),0),gap=10;let px=W-PAD;const avail=IW-gap*(r.length-1);
-    const cells=r.map(([l,v,f])=>{const w=avail*(f||1)/tw;return{l,v:String(v||'—'),w,ls:D.wrap(String(v||'—'),w-28,`700 21px ${FONT}`).slice(0,3)}});const h=Math.max(rh,40+Math.max(...cells.map(c=>c.ls.length))*30+8);
+  const grid=(D,rows,rh=70,ml=3)=>{const {x,W,PAD,IW,LN,MU}=D;rows.forEach(r=>{const tw=r.reduce((a,c)=>a+(c[2]||1),0),gap=10;let px=W-PAD;const avail=IW-gap*(r.length-1);
+    const cells=r.map(([l,v,f])=>{const w=avail*(f||1)/tw;return{l,v:String(v||'—'),w,ls:D.wrap(String(v||'—'),w-28,`700 21px ${FONT}`).slice(0,ml)}});const h=Math.max(rh,40+Math.max(...cells.map(c=>c.ls.length))*30+8);
     cells.forEach(c=>{D.rr(px-c.w,D.y,c.w,h,12,'#fff',LN);D.T(c.l,px-14,D.y+28,{s:16,c:MU});c.ls.forEach((l,k)=>D.T(l,px-14,D.y+58+k*30,{s:21,w:700}));px-=c.w+gap});D.y+=h+10;D.br()})};
   const head=async(part,short)=>{const D=await mkDoc(SP_TITLE,part+'  ·  '+sub,SP.no?'رقم '+SP.no:'');
     if(short){D.y-=8;grid(D,[[['عنوان الاقتراح',SP.title,3],['رقم الاقتراح',SP.no],['تاريخ التطبيق',SP.appDate]]]);return D}
@@ -3339,7 +3339,7 @@ async function renderSug(){
   /* part 1 – impact measurement */
   const B=await head('الجزء الأول: قياس الأثر');
   B.sec('الوضع قبل تطبيق الاقتراح وبعده');
-  grid(B,[[['الوضع قبل تطبيق الاقتراح (إحصائيات)',SP.before],['الوضع بعد تطبيق الاقتراح (النتائج المترتبة على التطبيق)',SP.after]]],84);
+  grid(B,[[['الوضع قبل تطبيق الاقتراح (إحصائيات)',SP.before],['الوضع بعد تطبيق الاقتراح (النتائج المترتبة على التطبيق)',SP.after]]],84,18);
   B.sec('معايير التقييم');
   {const I=spImpOut(),cR=B.W-B.PAD,IW2=B.IW,cw=[.36,.32,.32];B.rr(B.PAD,B.y,IW2,46,12,B.GS,null);let px=cR;[['المعيار',cw[0]],['قبل',cw[1]],['بعد',cw[2]]].forEach(([h,f])=>{B.T(h,px-16,B.y+31,{s:18,w:700,c:B.G});px-=IW2*f});B.y+=52;
    I.forEach((c,i)=>{const h0=SP_IMP[i][1];const tl=B.wrap((i+1)+'. '+c.t,IW2*cw[0]-24,`700 19px ${FONT}`),hl=h0&&(c.b||c.a)?B.wrap('('+h0+')',IW2*cw[0]-30,`400 15px ${FONT}`):[];
