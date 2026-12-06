@@ -2550,16 +2550,16 @@ async function renderMgr(){
   const title=(x,t)=>{const w=860,px=(W-w)/2;rr(x,px,108,w,60,12,DG);x.fillStyle='#fff';x.textAlign='center';const fs=fitFont(x,t,w-50,28,'700');x.font=`700 ${fs}px ${HFONT}`;x.fillText(t,W/2,140)};
   const infoBar=x=>{const px=30,w=W-60,py=188,h=78;rr(x,px,py,w,h,10,BG);
     const items=[['person','الاسم',T.offName],['star','الرتبة',T.offRank],['cal','التاريخ',dmyD(T.date)],['grid','اليوم',T.day],['clock','الوقت',T.tFrom]];
-    const wt=[1.55,0.95,1.2,0.95,0.85],tw_=wt.reduce((a,b)=>a+b,0);let acc=0;items.forEach(([ic,l,v],i)=>{const sw=w*wt[i]/tw_,r=px+w-acc-18,cy=py+h/2;acc+=sw;icon(x,I[ic],r-22,cy,38);
-      x.textAlign='right';x.fillStyle='#fff';x.font=`700 23px ${HFONT}`;const lt=l+' :';x.fillText(lt,r-52,cy+2);const lw=x.measureText(lt).width;
-      const vmax=sw-lw-76;let fs=22;x.font=`500 ${fs}px ${FONT}`;while(x.measureText(String(v||'—')).width>vmax&&fs>13){fs--;x.font=`500 ${fs}px ${FONT}`}x.fillText(String(v||'—'),r-52-lw-10,cy+2)})};
+    const wt=[1.65,1,1.2,1,0.95],tw_=wt.reduce((a,b)=>a+b,0);let acc=0;items.forEach(([ic,l,v],i)=>{const sw=w*wt[i]/tw_,r=px+w-acc-18,cy=py+h/2;acc+=sw;icon(x,I[ic],r-18,cy,34);
+      x.textAlign='right';x.fillStyle='#fff';x.font=`700 21px ${HFONT}`;const lt=l+' :';x.fillText(lt,r-44,cy+2);const lw=x.measureText(lt).width;
+      const vmax=sw-lw-72;let fs=22;x.font=`700 ${fs}px ${HFONT}`;while(x.measureText(String(v||'—')).width>vmax&&fs>13){fs--;x.font=`700 ${fs}px ${HFONT}`}x.fillText(String(v||'—'),r-44-lw-9,cy+2)})};
   const card=(x,px,py,w,h,hOff,head,ic)=>{rr(x,px,py,w,h,22,'rgba(255,255,255,.95)',DG,3);x.fillStyle=BG;x.fillRect(px+1.5,py+hOff,w-3,58);
     x.font=`700 25px ${HFONT}`;const tw=x.measureText(head).width,cx=px+w/2+24;x.fillStyle='#fff';x.textAlign='center';x.fillText(head,cx-24,py+hOff+30);icon(x,I[ic],cx+tw/2+4,py+hOff+29,40);return py+hOff+58};
   const paras=(x,list,x0,x1,y0,y1,useBadge)=>{list=list.filter(t=>String(t||'').trim());if(!list.length)return;const bw=useBadge?34:0,maxW=x1-x0-bw;
     let fs=22,lh,blocks,tot;for(;fs>=13;fs--){lh=fs*1.62;blocks=list.map(t=>wrap(x,t,maxW,`400 ${fs}px ${FONT}`));tot=blocks.reduce((a,b)=>a+b.length*lh,0)+(blocks.length-1)*fs*1.1;if(tot<=y1-y0)break}
     let y=y0+Math.max(0,(y1-y0-tot)/2);blocks.forEach(b=>{if(useBadge)badge(x,x1-13,y+lh/2,12);x.fillStyle=INK;x.textAlign='right';x.font=`400 ${fs}px ${FONT}`;b.forEach((l,j)=>x.fillText(l,x1-bw,y+lh/2+j*lh+1));y+=b.length*lh+fs*1.1})};
   const cover=(x,im,px,py,w,h)=>{x.save();rr(x,px,py,w,h,6);x.clip();if(im){const s=Math.max(w/im.width,h/im.height),iw=im.width*s,ih=im.height*s;x.drawImage(im,px+(w-iw)/2,py+(h-ih)/2,iw,ih)}else{x.fillStyle='#eef3f0';x.fillRect(px,py,w,h)}x.restore();rr(x,px,py,w,h,6,null,'#cfd9d3',1.5)};
-  const photo=async(x,p,px,py,w,h)=>{const im=await loadImg(p.d),ch=36;cover(x,im,px,py,w,h-ch-6);x.fillStyle=BG;x.fillRect(px,py+h-ch,w,ch);if(p.cap){x.fillStyle='#fff';x.textAlign='center';let fs=17;x.font=`500 ${fs}px ${FONT}`;while(x.measureText(p.cap).width>w-16&&fs>11){fs--;x.font=`500 ${fs}px ${FONT}`}x.fillText(p.cap,px+w/2,py+h-ch/2+1)}};
+  const photo=async(x,p,px,py,w,h)=>{const im=await loadImg(p.d),ch=36;cover(x,im,px,py,w,h-ch-6);x.fillStyle=BG;x.fillRect(px,py+h-ch,w,ch);if(p.cap){x.fillStyle='#fff';x.textAlign='center';let fs=17;x.font=`700 ${fs}px ${HFONT}`;while(x.measureText(p.cap).width>w-16&&fs>11){fs--;x.font=`700 ${fs}px ${HFONT}`}x.fillText(p.cap,px+w/2,py+h-ch/2+1)}};
   const TT='تقرير النزول الميداني – إدارة أمن الهيئات والمنشآت الحيوية',pages=[];
   {const [c,x]=newPage();title(x,TT);infoBar(x);
     const top=300,bot=972;
@@ -2583,7 +2583,7 @@ async function renderMgr(){
     if(n<=3){const gap=30,maxW=n===1?820:n===2?640:440,pw=Math.min(maxW,(W-60-gap*(n-1))/n),ph=bot-top-20,tw=pw*n+gap*(n-1);let rx=(W+tw)/2;for(const p of grp){await photo(x,p,rx-pw,top+10,pw,ph);rx-=pw+gap}}
     else{const gap=24,pw=560,ph=(bot-top-gap-10)/2;for(let i=0;i<4;i++){const col=i%2,row=Math.floor(i/2),px=W/2+(col===0?gap/2:-gap/2-pw);await photo(x,grp[i],px,top+5+row*(ph+gap),pw,ph)}}
     pages.push(c)}
-  if(pages.length>1)pages.forEach((c,i)=>{const x=c.getContext('2d');x.setTransform(SC,0,0,SC,0,0);x.direction='rtl';x.textAlign='left';x.textBaseline='middle';x.fillStyle='#6a7872';x.font=`400 14px ${FONT}`;x.fillText(`صفحة ${i+1} من ${pages.length}`,34,H-74)});
+  if(pages.length>1)pages.forEach((c,i)=>{const x=c.getContext('2d');x.setTransform(SC,0,0,SC,0,0);x.direction='rtl';x.textAlign='left';x.textBaseline='middle';x.fillStyle='#6a7872';x.font=`700 13px ${HFONT}`;x.fillText(`صفحة ${i+1} من ${pages.length}`,34,H-74)});
   return pages}
 /* --- tour: derive, narrative, progress --- */
 function tAutoNarr(){
