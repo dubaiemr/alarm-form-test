@@ -529,7 +529,7 @@ details.head .in{padding:0 14px 14px;display:grid;gap:12px}
   <div class="card-b"><div id="trNotes" style="display:grid;gap:12px"></div><button type="button" class="btn sec" id="trAddNote">➕ إضافة ملاحظة</button></div>
 </section>
 <section class="card" id="t6">
-  <div class="card-h"><span class="n"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13.5" r="3.8"/></svg></span><div><h2>صور من الجولة الميدانية</h2><p>اختياري · حتى 8 صور، وتُضغط تلقائياً</p></div></div>
+  <div class="card-h"><span class="n"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13.5" r="3.8"/></svg></span><div><h2>صور من الجولة الميدانية</h2><p>اختياري · حتى 10 صور، وتُضغط تلقائياً</p></div></div>
   <div class="card-b"><div id="trPhotos" class="phgrid"></div></div>
 </section>
 <section class="card" id="t7">
@@ -2481,7 +2481,7 @@ function photosUI(box,get,saveFn,soonFn,max){
   box.addEventListener('input',e=>{if(!e.target.matches('[data-cap]'))return;e.stopPropagation();const i=+e.target.closest('.phc').dataset.i;get()[i].cap=e.target.value;soonFn()});
   return {render};
 }
-const tPhotos=photosUI($('#trPhotos'),()=>T.photos,tsave,tsaveSoon,8),xPhotos=photosUI($('#xvPhotos'),()=>X.photos,xsave,xsaveSoon,6);
+const tPhotos=photosUI($('#trPhotos'),()=>T.photos,tsave,tsaveSoon,10),xPhotos=photosUI($('#xvPhotos'),()=>X.photos,xsave,xsaveSoon,6);
 
 
 /* --- people lists: tour companions (max 2) & officers present at the event --- */
