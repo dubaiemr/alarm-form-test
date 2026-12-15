@@ -228,8 +228,8 @@ details.head .in{padding:0 14px 14px;display:grid;gap:12px}
 .tn-tst{display:grid;gap:8px}.tn-ts{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .tn-ts.hn{border-color:#e9cf93}.tn-tsx{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:8px}.tn-tsx[hidden],.tn-ts [data-tsc][hidden]{display:none}.tn-ts [data-tsc]{grid-column:1/3}.tn-tsn{display:grid}.tn-tsn small{font-size:11.5px;color:var(--muted)}.tn-ts [data-tsn]{grid-column:1/3}.tn-ts [data-tsn][hidden]{display:none}
 #tnTrainers.invalid{outline:2px solid var(--danger);outline-offset:4px;border-radius:14px}
-@media (min-width:700px){.tn-row{grid-template-columns:24px 110px 120px 1fr 120px 110px 1fr 28px}.tn-row>*{grid-column:auto!important;grid-row:auto!important}.tn-row .tn-x{display:block}
- .tn-pr{grid-template-columns:24px 120px 130px 1fr 170px 28px}.tn-pr>*{grid-column:auto!important}}
+@media (min-width:700px){.tn-row{grid-template-columns:24px 120px 160px 1fr 30px}.tn-row>.it-n{grid-column:1;grid-row:1}.tn-row>.tn-no{grid-column:2;grid-row:1}.tn-row>select:not(.tn-st){grid-column:3;grid-row:1}.tn-row>.tn-nm{grid-column:4;grid-row:1}.tn-row .tn-x{display:block;grid-column:5;grid-row:1}.tn-row .tn-st{grid-column:2;grid-row:2}.tn-row .tn-tw{grid-column:3;grid-row:2}.tn-row .tn-nt{grid-column:4/6;grid-row:2}.tn-row .tn-tw[hidden]+.tn-nt{grid-column:3/6}
+ .tn-pr{grid-template-columns:24px 120px 160px 1fr 30px}.tn-pr>.it-n{grid-column:1;grid-row:1}.tn-pr>.tn-no{grid-column:2;grid-row:1}.tn-pr>select{grid-column:3;grid-row:1}.tn-pr>.tn-nm{grid-column:4;grid-row:1}.tn-pr .tn-role{grid-column:2/5;grid-row:2;justify-self:start;min-width:300px}.tn-pr>:last-child{grid-column:5;grid-row:1}}
 .es-total{display:flex;justify-content:space-between;align-items:center;background:var(--green-soft);border-radius:14px;padding:12px 16px;font-weight:700}.es-total b{font-size:22px;color:var(--green-2)}
 
 .gps-link{font-size:12.5px;color:var(--green-2);word-break:break-all;text-decoration:none}
@@ -1081,6 +1081,8 @@ details.head .in{padding:0 14px 14px;display:grid;gap:12px}
         <div class="f"><label class="req" for="tnPStart"><span class="ic ic-date"></span>تاريخ بداية البرنامج</label><input type="date" id="tnPStart" data-tn="pstart"></div>
         <div class="f"><label class="req" for="tnPEnd"><span class="ic ic-date"></span>تاريخ نهاية البرنامج</label><input type="date" id="tnPEnd" data-tn="pend"></div>
       </div>
+      <button type="button" class="btn sec" id="tnNextDay" style="margin-top:4px">📅 يوم جديد لنفس البرنامج</button>
+      <p class="hint" style="margin:6px 2px 0">يبدأ استمارة جديدة لليوم التالي بنفس البرنامج والمدربين والمتدربين والحصص، وتعدّل الحضور والغياب فقط.</p>
     </div>
   </div>
 </section>
@@ -1438,6 +1440,7 @@ details.head .in{padding:0 14px 14px;display:grid;gap:12px}
     <div id="sentBox" hidden style="background:var(--green-soft);border-radius:14px;padding:12px 14px;display:grid;gap:8px">
       <b style="color:var(--green-2)" id="sentT1">✓ بعد التأكد من وصول البلاغ عبر ويبكس:</b>
       <span class="hint" id="sentT2">امسح بيانات البلاغ من الهاتف (تبقى بيانات الطاقم المحفوظة). وإذا حُفظت صور المستندات في معرض الصور، فيُرجى حذفها أيضاً.</span>
+      <button class="btn sec" id="tnNextDay2" hidden>📅 بدء يوم جديد لنفس البرنامج</button>
       <button class="btn primary" id="wipeBtn" style="background:var(--danger);box-shadow:none">🗑 مسح البيانات من الهاتف</button>
     </div>
   </div>
@@ -2359,8 +2362,8 @@ $('#shareBtn').addEventListener('click',async()=>{
 function download(){files.forEach((f,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()},i*400))}
 $('#dlBtn').addEventListener('click',()=>{download();markSent()});
 /* after sending: offer immediate wipe; a sent draft is wiped automatically next time the app opens */
-function markSent(){
-  if(MODE==='train'){TN.sentAt=Date.now();tnsave();const m=TN.trainers.find(t=>t.role==='M');if(m)ls.set('tnMainTrainer',{no:m.no,rank:m.rank,name:m.name});$('#sentT1').textContent='✓ بعد التأكد من وصول الاستمارة إلى قسم المتابعة الإدارية والتنسيق:';$('#sentT2').textContent='امسح البيانات من الهاتف (تبقى أسماء المتدربين المحفوظة للمرات القادمة).';$('#sentBox').hidden=false;toast('✓ تم تجهيز الإرسال');return}
+function markSent(){$('#tnNextDay2').hidden=true;
+  if(MODE==='train'){TN.sentAt=Date.now();tnsave();$('#tnNextDay2').hidden=TN.type!=='program';const m=TN.trainers.find(t=>t.role==='M');if(m)ls.set('tnMainTrainer',{no:m.no,rank:m.rank,name:m.name});$('#sentT1').textContent='✓ بعد التأكد من وصول الاستمارة إلى قسم المتابعة الإدارية والتنسيق:';$('#sentT2').textContent='امسح البيانات من الهاتف (تبقى أسماء المتدربين المحفوظة للمرات القادمة).';$('#sentBox').hidden=false;toast('✓ تم تجهيز الإرسال');return}
   if(MODE==='evsec'||MODE==='evfin'){if(MODE==='evsec'){EA.sentAt=Date.now();easave()}else{EF.sentAt=Date.now();efsave()}$('#sentT1').textContent='✓ بعد التأكد من وصول '+(MODE==='evsec'?'الاستمارة':'التقرير')+' إلى مكتب لجنة تأمين الفعاليات:';$('#sentT2').textContent='امسح البيانات من الهاتف (تبقى بياناتك الشخصية المحفوظة).';$('#sentBox').hidden=false;toast('✓ تم تجهيز الإرسال');return}
   if(MODE==='sug'){SP.sentAt=Date.now();spsave();$('#sentT1').textContent='✓ بعد التأكد من وصول الاستمارة إلى منسق الاقتراحات:';$('#sentT2').textContent='امسح بيانات الاستمارة من الهاتف.';$('#sentBox').hidden=false;toast('✓ تم تجهيز الإرسال');return}
   if(MODE==='hall'){HL.sentAt=Date.now();hlsave();$('#sentT1').textContent='✓ بعد التأكد من وصول الاستمارة عبر ويبكس:';$('#sentT2').textContent='امسح بيانات الاستمارة والتوقيع من الهاتف.';$('#sentBox').hidden=false;toast('✓ تم تجهيز الإرسال');return}
@@ -3864,6 +3867,18 @@ async function sendTraining(){if(!tnvalidate())return;await tnsave();
   try{const P=tnpayload(),pages=await renderTraining();const pdf=await makePDF(pages,`استمارة تسجيل التدريب اليومي - ${P.date||''}`,codeOf(P));
     await showPreview(pages,pdf,`ACIS_Training_${P.date||todayISO()}_${P.type}.pdf`)}catch(e){console.error(e);toast('تعذر تجهيز الاستمارة')}
   $('#busy').classList.remove('show')}
+const tnAddDay=(d,n)=>{if(!/^\d{4}-\d\d-\d\d$/.test(d||''))return todayISO();const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+async function tnNextDay(){if(TN.type!=='program'){toast('هذا الخيار للبرامج التدريبية فقط');return}
+  if(!TN.sentAt&&!confirm('بدء يوم جديد لنفس البرنامج؟\nتُنقل بيانات البرنامج والمدربين والحصص والمتدربين، وتعود الحالات إلى «حاضر» و«درّب».\nتأكد أنك أرسلت استمارة اليوم الحالي أولاً.'))return;
+  const old=TN,last=old.sessions.map(s=>s.date).filter(Boolean).sort().pop()||todayISO(),nd=tnAddDay(last,1);
+  const N=blankTN();Object.assign(N,{type:'program',pname:old.pname,pstart:old.pstart,pend:old.pend,trainers:JSON.parse(JSON.stringify(old.trainers)),
+    sessions:old.sessions.map(s=>{const rows=(s.rows||[]).filter(r=>(r.no||'').trim()||(r.name||'').trim()).map(r=>Object.assign(tnRow(),{no:r.no,rank:r.rank,name:r.name}));
+      return Object.assign(tnSess(nd),{material:s.material,trainer:s.trainer,place:s.place,start:s.start,end:s.end,rows:rows.length?rows:[tnRow()]})})});
+  TN=N;tnS.clear();$('#tnAlert').classList.remove('show');$$('#trainView .invalid').forEach(e=>e.classList.remove('invalid'));$('#sentBox').hidden=true;$('#tnNextDay2').hidden=true;$('#sheet').classList.remove('show');
+  $$('#trainView [data-tn]').forEach(el=>el.value=TN[el.dataset.tn]||'');$$('#trainView [data-tnp]').forEach(el=>el.value=TN.pres[el.dataset.tnp]||'');tnPhotos.render();
+  renderTnTrainers();renderTnSessions();tnPresDur();tnderive();await tnsave();window.scrollTo({top:0,behavior:'smooth'});
+  toast(TN.pend&&nd>TN.pend?`⚠ تاريخ ${nd} بعد نهاية البرنامج، عدّله إذا لزم`:`✓ تم تجهيز استمارة يوم ${nd}`)}
+$('#tnNextDay').addEventListener('click',tnNextDay);$('#tnNextDay2').addEventListener('click',tnNextDay);
 async function tninit(fresh){let d=!fresh&&await idb.get(TNDRAFT);
   if(d&&d.TN&&d.TN.sentAt){await idb.del(TNDRAFT);d=null;if(MODE==='train')setTimeout(()=>toast('تم مسح الاستمارة المرسلة سابقاً من الهاتف'),600)}
   tnS.clear();$('#tnAlert').classList.remove('show');
