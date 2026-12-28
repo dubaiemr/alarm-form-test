@@ -2542,7 +2542,7 @@ const mgrItems=()=>(T.dirs||[]).map(normDir).filter(dirFilled).map(d=>({title:d.
 const dirFlat=d=>[d.title,d.text].filter(Boolean).concat(d.props.map((p,i)=>(i+1)+'. '+p)).join('\n');
 const mPplOut=()=>(T.mPpl||[]).filter(p=>(p.name||'').trim()).map(p=>({no:(p.no||'').trim(),rank:(p.rank||'').trim(),name:p.name.trim(),role:(p.role||'').trim()}));
 function mAutoNarr(){
-  const who=[alR(T.offRank),(T.offName||'').trim()].filter(Boolean).join(' ')||'…',role=(T.role||'').trim(),ppl=mPplOut();
+  const who=[alR(T.offRank),(T.offName||'').trim()].filter(Boolean).join(' ')||'…',r0=(T.role||'').trim(),role=r0==='رئيس القسم'&&T.sec&&T.sec!==SEC_MGR?'رئيس قسم '+T.sec:r0,ppl=mPplOut();
   const pd=p=>[alR(p.rank),p.name].filter(Boolean).join(' ')+(p.role?'، '+p.role:'');
   const comp=ppl.filter(p=>p.rank),ext=ppl.filter(p=>!p.rank);
   const place=(T.mPlace||'').trim()||'…',area=(T.mArea||'').trim();
@@ -2716,10 +2716,10 @@ async function renderMgr(){
   else{const cols=P.cols;
     {const [c,x]=newPage();title(x,TT);infoBar(x);const ws=W-60-720-24;sumCard(x,W-30-ws,ws,false);
       const px=30,w=720,y0=card(x,px,top,w,bot-top,46,K.h,'hdir');drawRows(x,cols[0]||[],px+w-28,y0+20);
-      x.fillStyle=BG;x.textAlign='left';x.font=`700 14px ${HFONT}`;if(cols.length>1)x.fillText('يُتبع في الصفحة التالية ←',px+28,bot-14);pages.push(c)}
+      x.fillStyle=BG;x.textAlign='center';x.font=`700 14px ${HFONT}`;if(cols.length>1)x.fillText('يُتبع في الصفحة التالية ←',px+w/2,bot-12);pages.push(c)}
     for(let k=1;k<cols.length;k+=2){const [c,x]=newPage();title(x,K.h+' – تابع');infoBar(x);const px=30,w=W-60,y0=card(x,px,top,w,bot-top,46,K.h+' – تابع','hdir');
       const cw=664,xr1=px+w-28,xr2=px+28+cw;drawRows(x,cols[k],xr1,y0+20);if(cols[k+1]){x.fillStyle='#d3dfd8';x.fillRect(W/2-.75,y0+20,1.5,bot-24-(y0+20));drawRows(x,cols[k+1],xr2,y0+20)}
-      if(k+2<cols.length){x.fillStyle=BG;x.textAlign='left';x.font=`700 14px ${HFONT}`;x.fillText('يُتبع في الصفحة التالية ←',px+28,bot-14)}pages.push(c)}}
+      if(k+2<cols.length){x.fillStyle=BG;x.textAlign='center';x.font=`700 14px ${HFONT}`;x.fillText('يُتبع في الصفحة التالية ←',W/2,bot-12)}pages.push(c)}}
   for(const grp of mSplit(rest,4)){const [c,x]=newPage();title(x,'الصور الميدانية');infoBar(x);grid(x,grp,30,top+8,W-60,bot-top-16,24);pages.push(c)}
   if(pages.length>1)pages.forEach((c,i)=>{const x=c.getContext('2d');x.setTransform(SC,0,0,SC,0,0);x.direction='rtl';x.textAlign='left';x.textBaseline='middle';x.fillStyle='#6a7872';x.font=`700 13px ${HFONT}`;x.fillText(`صفحة ${i+1} من ${pages.length}`,34,H-74)});
   return pages}
